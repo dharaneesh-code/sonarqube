@@ -1,9 +1,12 @@
+package com.example;
 
-import java.util.*;
+import java.util.logging.Logger;
 
 public class Hello {
 
-    Scanner sc=new Scanner(System.in);
+    private static final Logger LOGGER =
+            Logger.getLogger(Hello.class.getName());
+
     public static void main(String[] args) {
 
         int a = 20;
@@ -11,18 +14,14 @@ public class Hello {
 
         // Addition
         int sum = a + b;
-        System.out.println(sum);
+        LOGGER.info("Addition: " + sum);
 
         // Subtraction
         int difference = a - b;
-        System.out.println(difference);
+        LOGGER.info("Subtraction: " + difference);
 
         // Multiplication
         int product = a * b;
-        System.out.println(product);
-
-        
-
-       
+        LOGGER.info("Multiplication: " + product);
     }
 }
