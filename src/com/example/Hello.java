@@ -1,12 +1,9 @@
-package com.example;
 
-import java.util.logging.Logger;
+import java.util.*;
 
 public class Hello {
 
-    private static final Logger logger =
-            Logger.getLogger(Hello.class.getName());
-
+    Scanner sc=new Scanner(System.in);
     public static void main(String[] args) {
 
         int a = 20;
@@ -14,24 +11,18 @@ public class Hello {
 
         // Addition
         int sum = a + b;
-        logger.info("Addition: " + sum);
+        System.out.println(sum);
 
         // Subtraction
         int difference = a - b;
-        logger.info("Subtraction: " + difference);
+        System.out.println(difference);
 
         // Multiplication
         int product = a * b;
-        logger.info("Multiplication: " + product);
+        System.out.println(product);
 
-        // Division with zero check
-        if (b != 0) {
-            int division = a / b;
-            logger.info("Division: " + division);
-        } else {
-            logger.warning("Cannot divide by zero");
-        }
+        
 
-        logger.info("Hello SonarQube!");
+       
     }
 }
