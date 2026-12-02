@@ -1,11 +1,6 @@
 pipeline {
     agent any
 
-    tools {
-        // Ensure Maven or JDK is configured in Jenkins Tools if needed
-        jdk 'JDK-17'
-    }
-
     environment {
         SCANNER_HOME = tool 'SonarScanner'
     }
@@ -19,20 +14,16 @@ pipeline {
 
         stage('Build') {
             steps {
-                // Compiles Java classes required by sonar.java.binaries
-                sh 'mvn clean compile'
+                // Compiles plain Java files from src into bin
+                sh 'mkdir -p bin && find src -name "*.java" > sources.txt && javac -d bin @sources.txt && rm sources.txt'
             }
         }
 
         stage('SonarQube Analysis') {
             steps {
                 withSonarQubeEnv('SonarQube') {
-                    sh '''
-                        ${SCANNER_HOME}/bin/sonar-scanner \
-                          -Dsonar.projectKey=sample-java-app \
-                          -Dsonar.sources=src \
-                          -Dsonar.java.binaries=target/classes
-                    '''
+                    // Reads settings directly from your sonar-project.properties
+                    sh '${SCANNER_HOME}/bin/sonar-scanner -Dsonar.java.binaries=bin'
                 }
             }
         }
@@ -40,7 +31,6 @@ pipeline {
         stage('Verify Quality Gate') {
             steps {
                 timeout(time: 5, unit: 'MINUTES') {
-                    // Waits for SonarQube webhook callback and fails pipeline if Quality Gate fails
                     waitForQualityGate abortPipeline: true
                 }
             }
