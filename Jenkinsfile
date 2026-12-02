@@ -20,13 +20,13 @@ pipeline {
         }
 
         stage('SonarQube Analysis') {
-            steps {
-                withSonarQubeEnv('SonarQube') {
-                    // Reads settings directly from your sonar-project.properties
-                    sh '${SCANNER_HOME}/bin/sonar-scanner -Dsonar.java.binaries=bin'
-                }
-            }
-        }
+               steps {
+               withSonarQubeEnv() {
+                sh '${SCANNER_HOME}/bin/sonar-scanner -Dsonar.java.binaries=bin'
+          }
+       }
+    }
+
 
         stage('Verify Quality Gate') {
             steps {
