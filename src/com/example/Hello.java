@@ -1,7 +1,7 @@
 package com.example;
 
 import java.util.logging.Logger;
-import java.util.logging.level;
+import java.util.logging.Level;
 
 public class Hello {
 
