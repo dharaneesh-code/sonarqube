@@ -14,14 +14,14 @@ public class Hello {
 
         // Addition
         int sum = a + b;
-        LOGGER.info("Addition: " + sum);
+        LOGGER.info("Addition: %d%n" + sum);
 
         // Subtraction
         int difference = a - b;
-        LOGGER.info("Subtraction: " + difference);
+        LOGGER.info("Subtraction: %d%n" + difference);
 
         // Multiplication
         int product = a * b;
-        LOGGER.info("Multiplication: " + product);
+        LOGGER.info("Multiplication: %d%n" + product);
     }
 }
