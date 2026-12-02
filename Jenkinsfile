@@ -19,13 +19,13 @@ pipeline {
             }
         }
 
-        stage('SonarQube Analysis') {
-               steps {
-               withSonarQubeEnv() {
-                sh '${SCANNER_HOME}/bin/sonar-scanner -Dsonar.java.binaries=bin'
-          }
-       }
-    }
+                stage('SonarQube Analysis') {
+            steps {
+                withSonarQubeEnv('SonarQube') {
+                    sh '${SCANNER_HOME}/bin/sonar-scanner -Dsonar.java.binaries=bin -Dsonar.login=$SONAR_AUTH_TOKEN'
+                }
+            }
+        }
 
 
         stage('Verify Quality Gate') {
