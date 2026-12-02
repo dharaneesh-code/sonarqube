@@ -1,10 +1,6 @@
 pipeline {
     agent any
 
-    environment {
-        SCANNER_HOME = tool 'SonarScanner'
-    }
-
     stages {
         stage('Checkout') {
             steps {
@@ -14,19 +10,17 @@ pipeline {
 
         stage('Build') {
             steps {
-                // Compiles plain Java files from src into bin
                 sh 'mkdir -p bin && find src -name "*.java" > sources.txt && javac -d bin @sources.txt && rm sources.txt'
             }
         }
 
-                stage('SonarQube Analysis') {
+        stage('SonarQube Analysis') {
             steps {
                 withSonarQubeEnv('SonarQube') {
-                    sh '${SCANNER_HOME}/bin/sonar-scanner -Dsonar.java.binaries=bin -Dsonar.login=$SONAR_AUTH_TOKEN'
+                    sh '/opt/sonar-scanner/bin/sonar-scanner -Dsonar.java.binaries=bin -Dsonar.login=$SONAR_AUTH_TOKEN'
                 }
             }
         }
-
 
         stage('Verify Quality Gate') {
             steps {
